@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Record — ETEC 523 A4</title>
+<meta name="description" content="ETEC 523 participation portfolio: a reflection and ten linked contributions to the course weblog.">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-var.woff2") format("woff2-variations");
+  font-weight:400 800;font-display:swap}
+@font-face{font-family:Newsreader;src:url("fonts/newsreader-var.woff2") format("woff2-variations");
+  font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:Newsreader;src:url("fonts/newsreader-italic-var.woff2") format("woff2-variations");
+  font-weight:400 500;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("fonts/dm-mono-400.woff2") format("woff2");
+  font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url("fonts/dm-mono-500.woff2") format("woff2");
+  font-weight:500;font-display:swap}
+</style>
+<style>
+/* reset, standing in for the artifact host's skeleton */
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+img,svg{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<style>
+/* Layout: a single vertical spine down the left edge, ten dated stops on it.
+   Filled dots are Ken's own posts, hollow rings are responses to peers. */
+:root{
+  --ground:#F6F7F4; --panel:#FFFFFF; --panel-2:#EFF2EE;
+  --ink:#141E1A; --ink-2:#44544E; --muted:#89998F;
+  --line:#DCE2DC; --line-2:#C6D0C8;
+  --spine:#1F6B5B; --spine-soft:#D9E8E1;
+  --warm:#9E5F28; --warm-soft:#F0E4D6;
+  --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --disp:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:Newsreader,Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0D1411; --panel:#131C18; --panel-2:#18231E;
+  --ink:#E8EFE9; --ink-2:#A7BAB1; --muted:#718379;
+  --line:#243229; --line-2:#334539;
+  --spine:#55C2A4; --spine-soft:#1A3730;
+  --warm:#D49B5E; --warm-soft:#33281C;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --ground:#0D1411; --panel:#131C18; --panel-2:#18231E;
+  --ink:#E8EFE9; --ink-2:#A7BAB1; --muted:#718379;
+  --line:#243229; --line-2:#334539;
+  --spine:#55C2A4; --spine-soft:#1A3730;
+  --warm:#D49B5E; --warm-soft:#33281C;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--body);font-size:17px;line-height:1.62;
+  -webkit-text-size-adjust:100%;}
+.wrap{max-width:46rem;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));}
+a{color:var(--spine);text-decoration-thickness:1px;text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--spine);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--disp);font-weight:800;letter-spacing:-.02em;text-wrap:balance;margin:0}
+
+/* masthead */
+.head{padding-block:2.4rem 1.6rem;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:.2rem .9rem}
+h1{font-size:clamp(2.6rem,13vw,4.4rem);line-height:.92;margin:.7rem 0 0;
+  font-variation-settings:"wdth" 100}
+.sub{font-size:1.06rem;color:var(--ink-2);margin:.9rem 0 0;max-width:34rem}
+.byline{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:1.3rem;
+  display:flex;flex-wrap:wrap;gap:.3rem 1.1rem}
+
+/* counts */
+.counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);margin-block:1.6rem}
+@media(min-width:34rem){.counts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ct{background:var(--panel);padding:.85rem .9rem;min-width:0}
+.ct b{display:block;font-family:var(--disp);font-weight:800;font-size:1.9rem;
+  line-height:1;font-variant-numeric:tabular-nums}
+.ct span{display:block;font-family:var(--mono);font-size:.63rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-top:.4rem}
+
+/* section heads */
+.shead{display:flex;align-items:baseline;gap:.7rem;margin-block:2.6rem 1.2rem}
+.shead .n{font-family:var(--mono);font-size:.7rem;color:var(--spine);letter-spacing:.1em}
+.shead h2{font-size:1.35rem}
+.shead p{margin:0}
+.note{font-size:.95rem;color:var(--ink-2);margin:0 0 1.6rem}
+
+/* selections, plain list */
+.sel{list-style:none;margin:0;padding:0;counter-reset:s}
+.item{padding-block:1.4rem;border-top:1px solid var(--line)}
+.item:first-child{border-top:none;padding-top:.4rem}
+.meta{font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:.25rem .7rem;align-items:baseline}
+.idx{color:var(--ink);font-weight:500}
+.kind{color:var(--ink-2)}
+.item h3{font-family:var(--body);font-weight:500;font-size:1.19rem;line-height:1.32;
+  letter-spacing:0;margin:.35rem 0 0}
+.item h3 a{color:var(--ink);text-decoration-color:var(--line-2)}
+.item h3 a:hover{text-decoration-color:var(--spine)}
+.why{margin:.5rem 0 0;font-size:1rem;color:var(--ink-2)}
+.also{margin:.5rem 0 0;font-family:var(--mono);font-size:.69rem;line-height:1.7;
+  color:var(--muted);display:flex;flex-direction:column;gap:.05rem}
+.also a{color:var(--ink-2)}
+.drew{font-size:.95rem;color:var(--ink-2);margin:.5rem 0 0;font-style:italic}
+
+/* statement */
+.stmt{border-top:1px solid var(--line);margin-top:2.8rem;padding-block:2.4rem 1rem}
+.row{margin-bottom:1.7rem}
+.row h3{font-family:var(--disp);font-size:1rem;display:flex;align-items:baseline;
+  gap:.6rem;margin-bottom:.35rem}
+.row h3 em{font-family:var(--mono);font-style:normal;font-size:.66rem;font-weight:400;
+  color:var(--muted);letter-spacing:.08em}
+.row p{margin:0}
+.stmt p a{color:var(--spine);font-family:var(--mono);font-size:.78em;
+  text-decoration:none;padding:0 .05em}
+.stmt p a:hover{text-decoration:underline}
+.lead{font-size:1.12rem;margin:0 0 1.9rem}
+.rating{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--spine);
+  padding:1.1rem 1.2rem;margin-top:.6rem}
+.rating b{font-family:var(--disp);font-size:1.5rem;display:block;line-height:1.1}
+.rating p{margin:.55rem 0 0;font-size:1rem;color:var(--ink-2)}
+.wc{font-family:var(--mono);font-size:.66rem;color:var(--muted);margin-top:1.4rem;
+  text-align:right}
+
+/* qr */
+.qr{border-top:1px solid var(--line);margin-top:2rem;padding-block:2rem 3rem;
+  display:flex;gap:1.3rem;align-items:center;flex-wrap:wrap}
+.qrsvg{width:124px;height:124px;flex:0 0 auto;background:#fff;padding:8px;
+  border:1px solid var(--line);border-radius:2px}
+.qr div{min-width:0;flex:1 1 13rem}
+.qr p{margin:.4rem 0 0;font-size:.95rem;color:var(--ink-2)}
+.qr .eyebrow{display:block}
+.legend{font-family:var(--mono);font-size:.66rem;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;margin-bottom:1.4rem;align-items:center}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;
+  border:2px solid var(--line-2);vertical-align:-1px;margin-right:.35rem}
+.legend i.on{background:var(--spine);border-color:var(--spine)}
+@media (prefers-reduced-motion:no-preference){
+  .stop::before{transition:transform .2s ease}
+  .stop:hover::before{transform:scale(1.25)}
+}
+</style><style>
+/* reflection */
+.draftflag{font-family:var(--mono);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--warm);background:var(--warm-soft);border-left:2px solid var(--warm);
+  padding:.45rem .6rem;margin:1.8rem 0 1.4rem}
+#reflection{padding-block:.6rem 0}
+#reflection > p{margin:0 0 1.15rem}
+#reflection > p.lead{font-size:1.24rem;line-height:1.5;margin-bottom:1.5rem;
+  font-family:var(--disp);font-weight:400;letter-spacing:-.01em}
+.ev{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;
+  margin:-.35rem 0 1.9rem !important;padding-top:.2rem}
+.ev > span{font-family:var(--mono);font-size:.62rem;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--muted);margin-right:.2rem}
+.chip{font-family:var(--mono);font-size:.68rem;text-decoration:none;color:var(--spine);
+  border:1px solid var(--line-2);border-radius:2px;padding:.2rem .45rem;
+  display:inline-flex;align-items:center;gap:.3rem;min-width:0}
+.chip::after{content:"\2193";font-size:.8em;opacity:.8}
+.chip:hover{background:var(--spine-soft);border-color:var(--spine)}
+.chip:target{outline:none}
+
+/* back links on each selection */
+.back{display:inline-flex;align-items:center;gap:.35rem;margin-top:.9rem;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;text-decoration:none;
+  color:var(--ink-2);border:1px solid var(--line-2);border-radius:2px;padding:.25rem .5rem}
+.back::before{content:"\2191"}
+.back:hover{border-color:var(--spine);color:var(--spine)}
+.back.hot{color:var(--ground);background:var(--warm);border-color:var(--warm)}
+.back.hot:hover{color:var(--ground);opacity:.9}
+
+/* arriving at a selection highlights it briefly */
+.item:target{background:var(--panel-2);box-shadow:0 0 0 .5rem var(--panel-2);border-radius:2px}
+.item:target h3 a{text-decoration-color:var(--spine)}
+#reflection > p:target{background:var(--spine-soft);box-shadow:0 0 0 .4rem var(--spine-soft);
+  border-radius:2px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wc.over{color:var(--warm);font-weight:500}
+#selections{border-top:1px solid var(--line);margin-top:2.4rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="head" id="top">
+  <div class="eyebrow"><span>ETEC 523</span><span>Mobile Intelligence</span><span>A4 / 25 pts</span></div>
+  <h1>The Record</h1>
+  <p class="sub">What I am taking out of fourteen weeks in the ETEC 523 weblog, and the ten contributions that back it up.</p>
+  <div class="byline"><span>Ken Peterson</span><span>UBC MET</span><span>December 2026</span></div>
+</header>
+
+<section id="reflection">
+
+<p class="draftflag">Working draft. Replace with Ken's version.</p>
+
+<p class="lead">I came into this course interested in what mobile devices let learners do. I am leaving it more interested in what mobile devices let institutions see. That shift happened in public, on this blog, and I can point to where.</p>
+
+<p>My first contribution was an argument about podcasting: that its real advantage is not convenience but reach into contexts no other medium survives, the commute, the dishes, the walk, any moment where hands and eyes are busy but attention is free. I still believe it, and it became our A2. My own first post asked a narrower version: should schools ban the devices students wear rather than carry. What I did not expect was how quickly &ldquo;reach into every context&rdquo; stops sounding like opportunity.</p>
+<p class="ev"><span>Backed by</span><a class="chip" href="#stop-01">01 Podcasting</a><a class="chip" href="#stop-04">04 Wearables</a><a class="chip" href="#stop-07">07 Press Play</a></p>
+
+<p>The turn came from two threads that were not mine. On Denise's post on wearable AI I split her category into wearables that capture and wearables that intervene, and realised almost everything interesting lives in the second kind. On a thread about cognitive offloading I pushed back on offloading framed as loss, and worked out which load is worth removing and which load is the learning. That distinction is the single most useful thing I am taking out of 523. It applies to every tool I will assess at work: not does this reduce effort, but does it reduce the effort that was doing the teaching.</p>
+<p class="ev"><span>Backed by</span><a class="chip" href="#stop-02">02 Wearable AI</a><a class="chip" href="#stop-06">06 The Friction We Should Keep</a></p>
+
+<p>Those two ideas met in my A3. I forecast always-on, teacher-facing classroom assistants and argued that the signals which relieve a teacher are the same signals that record the teacher. Edge processing protects students; the derived metrics are the surveillance, and teachers have no privacy framework to meet it. I built it as a mobile site that tracks the reader's own attention and shows it back at the end, so the argument arrives as an experience before a claim. It is the first thing I have made in this program that I expect to keep arguing after the course closes.</p>
+<p class="ev"><span>Backed by</span><a class="chip" href="#stop-09">09 Read the Room</a></p>
+
+<p>I also leave with a method. Before posting anything of my own I went back through earlier cohorts and scored their forecasts against what actually shipped. A 2025 post on enshittification and a 2024 post on Googling both read differently a year on, and the gap between what they expected and what arrived taught me more about forecasting than any live thread. It changed how I wrote my own, knowing someone will eventually do the same to it.</p>
+<p class="ev"><span>Backed by</span><a class="chip" href="#stop-03">03 Enshittification, 2025 cohort</a></p>
+
+<p>What I valued most was being read closely by people who then disagreed. The group working my own podcasting territory asked the better question about measurement, and the final week of peer forecasts was the most interesting reading of the term.</p>
+<p class="ev"><span>Backed by</span><a class="chip" href="#stop-05">05 Eye test</a><a class="chip" href="#stop-08">08 Beyond Play</a><a class="chip" href="#stop-10">10 Peer forecasts</a></p>
+
+<div class="rating">
+  <b>Top 25% of the cohort</b>
+  <p>Consistent across fourteen weeks, four posts, seventeen comments, and a visible line from a week two comment to a graded forecast. Not the top 10%: my September was slow on reciprocity, and I read for three weeks before I started contributing.</p>
+</div>
+
+<p class="wc" id="wc">000 words</p>
+</section>
+
+<section id="selections">
+<div class="shead"><span class="n">THE TEN</span><h2>Selections</h2></div>
+<p class="note">In date order. Every title links to the contribution itself.</p>
+
+<ol class="sel">
+
+
+<li class="item" id="stop-01">
+  <div class="meta"><span class="idx">01</span><span>Sep 10</span><span class="kind">Comment</span></div>
+  <h3><a href="https://blogs.ubc.ca/etec523/2026/08/26/podcasting/#comment-10075">Podcasting</a></h3>
+  <p class="why">First thing I wrote in the course. The argument that podcasting's real mobile advantage is being the only medium that works while the learner's hands and eyes are busy. Nine weeks later it was my A2.</p>
+  <div class="also">
+    <span>Same week: <a href="https://blogs.ubc.ca/etec523/2026/08/26/big-data-9/#comment-10096">Big Data</a> and <a href="https://blogs.ubc.ca/etec523/2026/08/26/sharing-everything-8/#comment-10095">Sharing Everything</a>, Sep 12</span>
+  </div>
+  <a class="back" href="#reflection">Back to the reflection</a>
+</li>
+
+<li class="item" id="stop-02">
+  <div class="meta"><span class="idx">02</span><span>Sep 20</span><span class="kind">Comment</span></div>
+  <h3><a href="https://blogs.ubc.ca/etec523/2026/09/19/wearable-ai-when-ai-becomes-part-of-the-experience/#comment-10145">Wearable AI: When AI Becomes Part of the Experience</a></h3>
+  <p class="why">Denise's post. Rather than agree with it, I split her category in two: wearables that capture, and wearables that intervene. The second kind is where the hard questions live, and it is the distinction A3 is built on.</p>
+  <a class="back" href="#reflection">Back to the reflection</a>
+</li>
+
+<li class="item" id="stop-03">
+  <div class="meta"><span class="idx">03</span><span>Sep 21</span><span class="kind">Archive</span></div>
+  <h3><a href="https://blogs.ubc.ca/etec523/2025/09/21/w3-the-enshittification-of-mobile-products-and-culture/#comment-10146">The Enshittification of Mobile Products and Culture</a></h3>
+  <p class="why">A post from the 2025 cohort, revisited to score its predictions against what actually shipped in the year since. I did the same to a 2024 post. Treat the blog as a longitudinal record, and hold forecasts accountable to outcomes.</p>
+  <div class="also"><span>Same method: <a href="https://blogs.ubc.ca/etec523/2024/08/01/a3-moving-beyond-googling/#comment-10147">Moving Beyond Googling</a>, 2024 cohort</span></div>
+  <a class="back" href="#reflection">Back to the reflection</a>
+</li>
+
+<li class="item own" id="stop-04">
+  <div class="meta"><span class="idx">04</span><span>Sep 27</span><span class="kind">Post</span></div>
+  <h3><a href="https://blogs.ubc.ca/etec523/2026/09/27/wearables-in-the-classroom-to-ban-or-not-to-ban/">Wearables in the Classroom: To Ban or Not to Ban?</a></h3>
+  <p class="why">Mobile Culture segment. The cohort had been circling the question of what schools do about devices students wear rather than carry, without anyone stating it plainly.</p>
+  <a class="back" href="#reflection">Back to the reflection</a>
+</li>
+
+
+<li class="item own" id="stop-05">
+  <div class="meta"><span class="idx">05</span><span>Oct 18</span><span class="kind">Post / A1</span></div>
+  <h3><a href="https://blogs.ubc.ca/etec523/2026/10/18/smartglasses-in-the-classroom-do-they-pass-the-eye-test/">Smart glasses in the Classroom: Do They Pass the Eye Test?</a></h3>
+  <p class="why">An unglamorous test applied to the most hyped mobile form factor going, concluding that it mostly fails for now. Holding that line was more useful than enthusiasm would have been.</p>
+  <p class="drew">Drew 3 peer comments. I answered all three.</p>
+  <div class="also"><span>My reply in thread: <a href="https://blogs.ubc.ca/etec523/2026/10/18/smartglasses-in-the-classroom-do-they-pass-the-eye-test/#comment-10190">Oct 19</a></span></div>
+  <a class="back" href="#reflection">Back to the reflection</a>
+</li>
+
+<li class="item" id="stop-06">
+  <div class="meta"><span class="idx">06</span><span>Oct 26</span><span class="kind">Comment</span></div>
+  <h3><a href="https://blogs.ubc.ca/etec523/2026/10/23/the-friction-we-should-keep-ai-cognitive-off-loading-and-mobile-learning/#comment-10209">The Friction We Should Keep: AI, Cognitive Off-Loading and Mobile Learning</a></h3>
+  <p class="why">Where I worked out which cognitive load is worth removing and which load is the learning. That distinction is the spine of A3 five weeks later, and the thing I expect to use longest.</p>
+  <a class="back" href="#reflection">Back to the reflection</a>
+</li>
+
+
+<li class="item own" id="stop-07">
+  <div class="meta"><span class="idx">07</span><span>Nov 1</span><span class="kind">Post / A2</span></div>
+  <h3><a href="https://blogs.ubc.ca/etec523/2026/11/01/press-play-exploring-the-use-of-podcasts-as-learning-tools/">Press Play: Exploring the Use of Podcasts as Learning Tools</a></h3>
+  <p class="why">Group OER with Seth, built out of the argument I had made in week two. The line from a single comment to a graded deliverable is the clearest evidence I have that my threads connect rather than scatter.</p>
+  <p class="drew">Thread ran to ten comments. I replied through it on <a href="https://blogs.ubc.ca/etec523/2026/11/01/press-play-exploring-the-use-of-podcasts-as-learning-tools/#comment-10226">Nov 5</a> and <a href="https://blogs.ubc.ca/etec523/2026/11/01/press-play-exploring-the-use-of-podcasts-as-learning-tools/#comment-10240">Nov 8</a>.</p>
+  <a class="back" href="#reflection">Back to the reflection</a>
+</li>
+
+<li class="item" id="stop-08">
+  <div class="meta"><span class="idx">08</span><span>Nov 13</span><span class="kind">Comment</span></div>
+  <h3><a href="https://blogs.ubc.ca/etec523/2026/11/10/beyond-play-you-pressed-play-did-you-learn-anything/#comment-10255">Beyond Play: You Pressed Play, Did You Learn Anything?</a></h3>
+  <p class="why">Another group working my own A2 territory, two weeks after mine went up. I took their measurement problem seriously instead of defending my project, because they were asking the better question.</p>
+  <a class="back" href="#reflection">Back to the reflection</a>
+</li>
+
+<li class="item own" id="stop-09">
+  <div class="meta"><span class="idx">09</span><span>Nov 29</span><span class="kind">Post / A3</span></div>
+  <h3><a href="https://blogs.ubc.ca/etec523/2026/11/29/read-the-room-forecasting-ambient-classroom-assistants/">Read the Room: Forecasting Ambient Classroom Assistants</a></h3>
+  <p class="why">A forecast of always-on, teacher-facing classroom assistants, arguing that the signals which relieve a teacher are the same signals that record the teacher. Built as a mobile site that tracks the reader's own attention and reveals it at the end.</p>
+  <p class="drew">Four peer responses in its first week.</p>
+  <a class="back" href="#reflection">Back to the reflection</a>
+</li>
+
+
+<li class="item" id="stop-10">
+  <div class="meta"><span class="idx">10</span><span>Dec 2 to Dec 5</span><span class="kind">3 comments</span></div>
+  <h3>Three responses to peers' A3 forecasts</h3>
+  <p class="why">Final week, when the incentive to coast is highest. I read three classmates' forecasts properly and responded to each on its own terms.</p>
+  <div class="also">
+    <span><a href="https://blogs.ubc.ca/etec523/2026/11/30/wearable-phonetic-trainer-speak-a-second-language-like-a-native-speaker/#comment-10323">Wearable Phonetic Trainer</a>, Dec 2</span>
+    <span><a href="https://blogs.ubc.ca/etec523/2026/11/29/designing-a-second-memory-the-future-of-cognitive-support-through-mobile-intelligence/#comment-10326">Designing a Second Memory</a>, Dec 2</span>
+    <span><a href="https://blogs.ubc.ca/etec523/2026/11/29/the-nextstep/#comment-10367">The NextStep</a>, Dec 5</span>
+  </div>
+  <a class="back" href="#reflection">Back to the reflection</a>
+</li>
+
+</ol>
+</section>
+<section class="qr" id="qr">
+  <svg class="qrsvg" role="img" aria-label="QR code linking to this page" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 43 43" shape-rendering="crispEdges"><rect width="43" height="43" fill="#fff"/><g fill="#141E1A"><rect x="3" y="3" width="7" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="17" y="3" width="1" height="1"/><rect x="19" y="3" width="3" height="1"/><rect x="26" y="3" width="1" height="1"/><rect x="28" y="3" width="3" height="1"/><rect x="33" y="3" width="7" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="18" y="4" width="1" height="1"/><rect x="20" y="4" width="1" height="1"/><rect x="22" y="4" width="4" height="1"/><rect x="29" y="4" width="1" height="1"/><rect x="33" y="4" width="1" height="1"/><rect x="39" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="5" y="5" width="3" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="18" y="5" width="4" height="1"/><rect x="23" y="5" width="2" height="1"/><rect x="26" y="5" width="1" height="1"/><rect x="33" y="5" width="1" height="1"/><rect x="35" y="5" width="3" height="1"/><rect x="39" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="5" y="6" width="3" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="11" y="6" width="2" height="1"/><rect x="15" y="6" width="2" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="28" y="6" width="2" height="1"/><rect x="33" y="6" width="1" height="1"/><rect x="35" y="6" width="3" height="1"/><rect x="39" y="6" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="5" y="7" width="3" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="21" y="7" width="1" height="1"/><rect x="23" y="7" width="2" height="1"/><rect x="26" y="7" width="1" height="1"/><rect x="30" y="7" width="2" height="1"/><rect x="33" y="7" width="1" height="1"/><rect x="35" y="7" width="3" height="1"/><rect x="39" y="7" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="11" y="8" width="1" height="1"/><rect x="15" y="8" width="2" height="1"/><rect x="19" y="8" width="1" height="1"/><rect x="22" y="8" width="1" height="1"/><rect x="24" y="8" width="2" height="1"/><rect x="27" y="8" width="2" height="1"/><rect x="31" y="8" width="1" height="1"/><rect x="33" y="8" width="1" height="1"/><rect x="39" y="8" width="1" height="1"/><rect x="3" y="9" width="7" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="19" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="25" y="9" width="1" height="1"/><rect x="27" y="9" width="1" height="1"/><rect x="29" y="9" width="1" height="1"/><rect x="31" y="9" width="1" height="1"/><rect x="33" y="9" width="7" height="1"/><rect x="11" y="10" width="1" height="1"/><rect x="17" y="10" width="1" height="1"/><rect x="20" y="10" width="5" height="1"/><rect x="27" y="10" width="1" height="1"/><rect x="29" y="10" width="2" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="9" y="11" width="4" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="19" y="11" width="2" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="26" y="11" width="2" height="1"/><rect x="32" y="11" width="5" height="1"/><rect x="39" y="11" width="1" height="1"/><rect x="4" y="12" width="1" height="1"/><rect x="6" y="12" width="2" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="14" y="12" width="2" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/><rect x="28" y="12" width="1" height="1"/><rect x="30" y="12" width="2" height="1"/><rect x="35" y="12" width="4" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="9" y="13" width="6" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="20" y="13" width="2" height="1"/><rect x="23" y="13" width="4" height="1"/><rect x="28" y="13" width="1" height="1"/><rect x="30" y="13" width="1" height="1"/><rect x="32" y="13" width="4" height="1"/><rect x="37" y="13" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="14" y="14" width="2" height="1"/><rect x="18" y="14" width="4" height="1"/><rect x="23" y="14" width="2" height="1"/><rect x="26" y="14" width="2" height="1"/><rect x="29" y="14" width="1" height="1"/><rect x="33" y="14" width="1" height="1"/><rect x="37" y="14" width="2" height="1"/><rect x="4" y="15" width="3" height="1"/><rect x="8" y="15" width="2" height="1"/><rect x="11" y="15" width="2" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="22" y="15" width="6" height="1"/><rect x="30" y="15" width="1" height="1"/><rect x="32" y="15" width="3" height="1"/><rect x="36" y="15" width="4" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="6" y="16" width="3" height="1"/><rect x="11" y="16" width="4" height="1"/><rect x="16" y="16" width="3" height="1"/><rect x="24" y="16" width="8" height="1"/><rect x="35" y="16" width="2" height="1"/><rect x="3" y="17" width="1" height="1"/><rect x="5" y="17" width="1" height="1"/><rect x="7" y="17" width="3" height="1"/><rect x="11" y="17" width="2" height="1"/><rect x="14" y="17" width="2" height="1"/><rect x="18" y="17" width="1" height="1"/><rect x="23" y="17" width="2" height="1"/><rect x="26" y="17" width="1" height="1"/><rect x="30" y="17" width="9" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="5" y="18" width="1" height="1"/><rect x="7" y="18" width="1" height="1"/><rect x="10" y="18" width="2" height="1"/><rect x="14" y="18" width="4" height="1"/><rect x="19" y="18" width="2" height="1"/><rect x="24" y="18" width="1" height="1"/><rect x="30" y="18" width="1" height="1"/><rect x="34" y="18" width="2" height="1"/><rect x="37" y="18" width="2" height="1"/><rect x="3" y="19" width="2" height="1"/><rect x="8" y="19" width="2" height="1"/><rect x="11" y="19" width="3" height="1"/><rect x="17" y="19" width="1" height="1"/><rect x="20" y="19" width="1" height="1"/><rect x="23" y="19" width="3" height="1"/><rect x="27" y="19" width="1" height="1"/><rect x="32" y="19" width="3" height="1"/><rect x="36" y="19" width="4" height="1"/><rect x="3" y="20" width="1" height="1"/><rect x="5" y="20" width="1" height="1"/><rect x="10" y="20" width="3" height="1"/><rect x="15" y="20" width="2" height="1"/><rect x="19" y="20" width="1" height="1"/><rect x="26" y="20" width="1" height="1"/><rect x="29" y="20" width="4" height="1"/><rect x="35" y="20" width="1" height="1"/><rect x="38" y="20" width="1" height="1"/><rect x="5" y="21" width="5" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="16" y="21" width="2" height="1"/><rect x="19" y="21" width="3" height="1"/><rect x="24" y="21" width="1" height="1"/><rect x="26" y="21" width="5" height="1"/><rect x="34" y="21" width="1" height="1"/><rect x="36" y="21" width="2" height="1"/><rect x="3" y="22" width="5" height="1"/><rect x="14" y="22" width="3" height="1"/><rect x="20" y="22" width="1" height="1"/><rect x="24" y="22" width="2" height="1"/><rect x="27" y="22" width="1" height="1"/><rect x="29" y="22" width="3" height="1"/><rect x="35" y="22" width="1" height="1"/><rect x="37" y="22" width="2" height="1"/><rect x="4" y="23" width="3" height="1"/><rect x="8" y="23" width="2" height="1"/><rect x="13" y="23" width="8" height="1"/><rect x="22" y="23" width="5" height="1"/><rect x="30" y="23" width="5" height="1"/><rect x="37" y="23" width="1" height="1"/><rect x="5" y="24" width="1" height="1"/><rect x="7" y="24" width="2" height="1"/><rect x="10" y="24" width="2" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="15" y="24" width="1" height="1"/><rect x="17" y="24" width="2" height="1"/><rect x="21" y="24" width="1" height="1"/><rect x="24" y="24" width="1" height="1"/><rect x="26" y="24" width="2" height="1"/><rect x="29" y="24" width="3" height="1"/><rect x="34" y="24" width="2" height="1"/><rect x="38" y="24" width="1" height="1"/><rect x="4" y="25" width="3" height="1"/><rect x="8" y="25" width="3" height="1"/><rect x="12" y="25" width="1" height="1"/><rect x="14" y="25" width="1" height="1"/><rect x="18" y="25" width="2" height="1"/><rect x="25" y="25" width="6" height="1"/><rect x="32" y="25" width="1" height="1"/><rect x="34" y="25" width="5" height="1"/><rect x="4" y="26" width="1" height="1"/><rect x="6" y="26" width="1" height="1"/><rect x="8" y="26" width="1" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="14" y="26" width="3" height="1"/><rect x="19" y="26" width="6" height="1"/><rect x="26" y="26" width="1" height="1"/><rect x="29" y="26" width="2" height="1"/><rect x="32" y="26" width="1" height="1"/><rect x="34" y="26" width="2" height="1"/><rect x="37" y="26" width="1" height="1"/><rect x="3" y="27" width="2" height="1"/><rect x="8" y="27" width="3" height="1"/><rect x="12" y="27" width="3" height="1"/><rect x="16" y="27" width="2" height="1"/><rect x="20" y="27" width="1" height="1"/><rect x="24" y="27" width="2" height="1"/><rect x="27" y="27" width="1" height="1"/><rect x="32" y="27" width="3" height="1"/><rect x="36" y="27" width="2" height="1"/><rect x="39" y="27" width="1" height="1"/><rect x="3" y="28" width="1" height="1"/><rect x="6" y="28" width="1" height="1"/><rect x="10" y="28" width="2" height="1"/><rect x="13" y="28" width="1" height="1"/><rect x="15" y="28" width="3" height="1"/><rect x="21" y="28" width="1" height="1"/><rect x="24" y="28" width="1" height="1"/><rect x="26" y="28" width="1" height="1"/><rect x="30" y="28" width="2" height="1"/><rect x="35" y="28" width="1" height="1"/><rect x="7" y="29" width="3" height="1"/><rect x="16" y="29" width="1" height="1"/><rect x="18" y="29" width="1" height="1"/><rect x="20" y="29" width="2" height="1"/><rect x="23" y="29" width="4" height="1"/><rect x="28" y="29" width="4" height="1"/><rect x="33" y="29" width="1" height="1"/><rect x="37" y="29" width="1" height="1"/><rect x="6" y="30" width="1" height="1"/><rect x="10" y="30" width="2" height="1"/><rect x="15" y="30" width="3" height="1"/><rect x="20" y="30" width="2" height="1"/><rect x="23" y="30" width="3" height="1"/><rect x="27" y="30" width="1" height="1"/><rect x="30" y="30" width="1" height="1"/><rect x="32" y="30" width="3" height="1"/><rect x="37" y="30" width="3" height="1"/><rect x="3" y="31" width="4" height="1"/><rect x="9" y="31" width="2" height="1"/><rect x="12" y="31" width="2" height="1"/><rect x="16" y="31" width="1" height="1"/><rect x="18" y="31" width="3" height="1"/><rect x="23" y="31" width="3" height="1"/><rect x="29" y="31" width="1" height="1"/><rect x="31" y="31" width="7" height="1"/><rect x="39" y="31" width="1" height="1"/><rect x="11" y="32" width="1" height="1"/><rect x="13" y="32" width="1" height="1"/><rect x="17" y="32" width="2" height="1"/><rect x="20" y="32" width="2" height="1"/><rect x="23" y="32" width="1" height="1"/><rect x="25" y="32" width="4" height="1"/><rect x="31" y="32" width="1" height="1"/><rect x="35" y="32" width="1" height="1"/><rect x="3" y="33" width="7" height="1"/><rect x="11" y="33" width="2" height="1"/><rect x="17" y="33" width="2" height="1"/><rect x="21" y="33" width="1" height="1"/><rect x="24" y="33" width="1" height="1"/><rect x="26" y="33" width="3" height="1"/><rect x="31" y="33" width="1" height="1"/><rect x="33" y="33" width="1" height="1"/><rect x="35" y="33" width="1" height="1"/><rect x="3" y="34" width="1" height="1"/><rect x="9" y="34" width="1" height="1"/><rect x="12" y="34" width="2" height="1"/><rect x="15" y="34" width="4" height="1"/><rect x="20" y="34" width="3" height="1"/><rect x="24" y="34" width="1" height="1"/><rect x="26" y="34" width="1" height="1"/><rect x="31" y="34" width="1" height="1"/><rect x="35" y="34" width="3" height="1"/><rect x="3" y="35" width="1" height="1"/><rect x="5" y="35" width="3" height="1"/><rect x="9" y="35" width="1" height="1"/><rect x="11" y="35" width="6" height="1"/><rect x="20" y="35" width="1" height="1"/><rect x="22" y="35" width="4" height="1"/><rect x="27" y="35" width="1" height="1"/><rect x="31" y="35" width="8" height="1"/><rect x="3" y="36" width="1" height="1"/><rect x="5" y="36" width="3" height="1"/><rect x="9" y="36" width="1" height="1"/><rect x="12" y="36" width="1" height="1"/><rect x="14" y="36" width="2" height="1"/><rect x="18" y="36" width="1" height="1"/><rect x="21" y="36" width="1" height="1"/><rect x="23" y="36" width="1" height="1"/><rect x="26" y="36" width="1" height="1"/><rect x="28" y="36" width="1" height="1"/><rect x="32" y="36" width="3" height="1"/><rect x="38" y="36" width="2" height="1"/><rect x="3" y="37" width="1" height="1"/><rect x="5" y="37" width="3" height="1"/><rect x="9" y="37" width="1" height="1"/><rect x="12" y="37" width="1" height="1"/><rect x="14" y="37" width="2" height="1"/><rect x="17" y="37" width="3" height="1"/><rect x="24" y="37" width="1" height="1"/><rect x="26" y="37" width="1" height="1"/><rect x="28" y="37" width="1" height="1"/><rect x="30" y="37" width="2" height="1"/><rect x="33" y="37" width="1" height="1"/><rect x="36" y="37" width="1" height="1"/><rect x="3" y="38" width="1" height="1"/><rect x="9" y="38" width="1" height="1"/><rect x="12" y="38" width="4" height="1"/><rect x="20" y="38" width="5" height="1"/><rect x="26" y="38" width="2" height="1"/><rect x="32" y="38" width="1" height="1"/><rect x="35" y="38" width="1" height="1"/><rect x="37" y="38" width="2" height="1"/><rect x="3" y="39" width="7" height="1"/><rect x="11" y="39" width="2" height="1"/><rect x="14" y="39" width="1" height="1"/><rect x="18" y="39" width="4" height="1"/><rect x="23" y="39" width="3" height="1"/><rect x="29" y="39" width="2" height="1"/><rect x="32" y="39" width="3" height="1"/><rect x="36" y="39" width="4" height="1"/></g></svg>
+  <div>
+    <span class="eyebrow">Scan</span>
+    <p>This portfolio is a mobile page. Scan to open it on a phone, which is where a course about mobile intelligence ought to be read. The code points at the GitHub Pages copy.</p>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+  var para = null;
+
+  // Clicking an evidence chip remembers which paragraph sent you,
+  // so the Back link on that selection returns to the sentence it supports.
+  document.querySelectorAll('.ev .chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var row = chip.closest('.ev');
+      var p = row && row.previousElementSibling;
+      if (!p) return;
+      if (!p.id) p.id = 'p-' + Math.random().toString(36).slice(2,8);
+      para = p.id;
+      var stop = document.querySelector(chip.getAttribute('href'));
+      if (stop) {
+        var back = stop.querySelector('.back');
+        if (back) {
+          back.setAttribute('href', '#' + para);
+          back.textContent = 'Back to where you were';
+          back.classList.add('hot');
+        }
+      }
+      document.querySelectorAll('.back').forEach(function(b){
+        if (!stop || !stop.contains(b)) {
+          b.setAttribute('href', '#reflection');
+          b.textContent = 'Back to the reflection';
+          b.classList.remove('hot');
+        }
+      });
+    });
+  });
+
+  // Count the reflection for the 500 word cap, so the number is never stale.
+  var sec = document.getElementById('reflection');
+  var out = document.getElementById('wc');
+  if (sec && out) {
+    var n = 0;
+    sec.querySelectorAll('p.lead, #reflection > p:not(.ev):not(.wc):not(.draftflag), .rating b, .rating p')
+      .forEach(function(el){
+        var m = el.textContent.trim().match(/[A-Za-z0-9][A-Za-z0-9'’.\-]*/g);
+        if (m) n += m.length;
+      });
+    out.textContent = n + ' words, 500 max';
+    if (n > 500) out.classList.add('over');
+  }
+})();
+</script>
+</body>
+</html>
